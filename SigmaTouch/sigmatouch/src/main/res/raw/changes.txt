@@ -1,6 +1,8 @@
 
 // TODO
 * New engine: Unreal Tournament 2004 (in development)
+* Crash details are now written to the end of the log (View last log)
+* Fixed log files having a blank line after every line
 
 
 v1.5
