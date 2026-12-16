@@ -23,9 +23,29 @@ import com.opentouchgaming.sigmatouch.databinding.DialogOptionsUt99Binding
 import java.io.File
 
 // Minimal Phase 1 options, mirrors EngineOptionsUnreal. Real settings (audio,
-// engine-side -ResX/-ResY) come in Phase 2.
-class EngineOptionsUT99 : EngineOptionsInterface
+// engine-side -ResX/-ResY) come in Phase 2. Also the base of EngineOptionsUnrealGold
+// (same engine source): subclasses change the name, title and ini files.
+open class EngineOptionsUT99 : EngineOptionsInterface
 {
+    // Settings key prefix, also the user_files folder of the ini files.
+    open val PREFIX: String get() = "ut99"
+    open val title: String get() = "Unreal Tournament"
+    open val iniFilename: String get() = INI_FILENAME
+    open val userIniFilename: String get() = USER_INI_FILENAME
+
+    val iniDirFile: FileSAF get() = FileSAF(AppInfo.getUserFiles(), PREFIX)
+    val iniPath: FileSAF get() = FileSAF(iniDirFile, iniFilename)
+    val userIniPath: FileSAF get() = FileSAF(iniDirFile, userIniFilename)
+
+    // Copy the default ini files from assets on first run only, so player changes persist.
+    fun seedIniFiles(activity: Activity)
+    {
+        if (!iniPath.exists())
+            Utils.copyAsset(activity, iniFilename, iniDirFile.absolutePath)
+        if (!userIniPath.exists())
+            Utils.copyAsset(activity, userIniFilename, iniDirFile.absolutePath)
+    }
+
     var log = DebugLog(DebugLog.Module.GAMEFRAGMENT, "EngineOptionsUT99")
 
     lateinit var binding: DialogOptionsUt99Binding
@@ -34,9 +54,7 @@ class EngineOptionsUT99 : EngineOptionsInterface
 
     lateinit var resolutionOptionsWidget: ResolutionOptionsWidget
 
-    val PREFIX = "ut99"
-
-    val GAMEPAD_CONFIG_KEY = "ut99_gamepad_config"
+    val GAMEPAD_CONFIG_KEY get() = "${PREFIX}_gamepad_config"
 
     // Render-quality toggles (NOpenGLESRenderDevice's CPF_Config bools -
     // UnCamera.cpp's URenderDevice::StaticConstructor). No UWindow checkbox
@@ -46,7 +64,7 @@ class EngineOptionsUT99 : EngineOptionsInterface
     // FOV slider, passed via -FOV= and applied by the config-read intercept
     // (FConfigCacheIni.h) which reports it for the player's globalconfig DefaultFOV.
     // SeekBar is 0..30 (min SDK 19 has no android:min), offset by FOV_MIN.
-    val FOV_PREFIX = "ut99_fov"
+    val FOV_PREFIX get() = "${PREFIX}_fov"
     val FOV_MIN = 90
     val FOV_MAX = 120
     val FOV_DEFAULT = 90
@@ -54,14 +72,14 @@ class EngineOptionsUT99 : EngineOptionsInterface
     // Vanilla blocks a new dodge until 0.35s after the previous one lands (and
     // kills the landing velocity). Off by default - unrestricted dodging is far
     // more useful with the touch dodge buttons than with a double-tap.
-    val DODGE_COOLDOWN_PREFIX = "ut99_dodge_cooldown"
+    val DODGE_COOLDOWN_PREFIX get() = "${PREFIX}_dodge_cooldown"
     val DODGE_COOLDOWN_DEFAULT = false
 
-    val VOLUMETRIC_LIGHTING_PREFIX = "ut99_volumetric_lighting"
-    val SHINY_SURFACES_PREFIX = "ut99_shiny_surfaces"
-    val CORONAS_PREFIX = "ut99_coronas"
-    val HIGH_DETAIL_ACTORS_PREFIX = "ut99_high_detail_actors"
-    val DETAIL_TEXTURES_PREFIX = "ut99_detail_textures"
+    val VOLUMETRIC_LIGHTING_PREFIX get() = "${PREFIX}_volumetric_lighting"
+    val SHINY_SURFACES_PREFIX get() = "${PREFIX}_shiny_surfaces"
+    val CORONAS_PREFIX get() = "${PREFIX}_coronas"
+    val HIGH_DETAIL_ACTORS_PREFIX get() = "${PREFIX}_high_detail_actors"
+    val DETAIL_TEXTURES_PREFIX get() = "${PREFIX}_detail_textures"
     val RENDER_TOGGLE_DEFAULT = true
 
     override fun showDialog(activity: Activity, engine: GameEngine, version: Int, update: Function<Int, Void>)
@@ -70,7 +88,7 @@ class EngineOptionsUT99 : EngineOptionsInterface
 
         dialog = Dialog(activity, R.style.DialogEngineSettings)
         dialog.window!!.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
-        dialog.setTitle("Unreal Tournament options")
+        dialog.setTitle("$title options")
         dialog.setContentView(binding.root)
         dialog.setCanceledOnTouchOutside(true)
         dialog.setCancelable(true)
@@ -117,7 +135,7 @@ class EngineOptionsUT99 : EngineOptionsInterface
 
         DeleteDataWidget(
             activity, binding.deleteDataButton.root,
-            "Delete all Unreal Tournament settings files?", arrayOf("/$INI_DIR_NAME/"), arrayOf(INI_FILENAME, USER_INI_FILENAME),
+            "Delete all $title settings files?", arrayOf("/$PREFIX/"), arrayOf(iniFilename, userIniFilename),
             "", arrayOf(""), arrayOf("")
         )
 
@@ -127,22 +145,11 @@ class EngineOptionsUT99 : EngineOptionsInterface
     }
 
     // Both config files (UnrealTournament.ini + User.ini) live in user_files/ut99
-    // (always writable). Companion object so UT99Launcher.checkForDownloads can
-    // seed them from assets without duplicating the paths.
+    // (always writable); see iniPath/userIniPath.
     companion object
     {
-        const val INI_DIR_NAME = "ut99"
         const val INI_FILENAME = "UnrealTournament.ini"
         const val USER_INI_FILENAME = "User.ini"
-
-        val iniDir: FileSAF
-            get() = FileSAF(AppInfo.getUserFiles(), INI_DIR_NAME)
-
-        val iniFile: FileSAF
-            get() = FileSAF(iniDir, INI_FILENAME)
-
-        val userIniFile: FileSAF
-            get() = FileSAF(iniDir, USER_INI_FILENAME)
     }
 
     override fun getRunInfo(version: Int): RunInfo
@@ -183,8 +190,8 @@ class EngineOptionsUT99 : EngineOptionsInterface
         info.args += " -DetailTextures=" + SwitchWidget.fetchValue(AppInfo.getContext(), DETAIL_TEXTURES_PREFIX, RENDER_TOGGLE_DEFAULT)
 
         // Point both ini files at the writable user_files copies.
-        info.args += " -INI=" + Utils.quoteString(iniFile.absolutePath)
-        info.args += " -USERINI=" + Utils.quoteString(userIniFile.absolutePath)
+        info.args += " -INI=" + Utils.quoteString(iniPath.absolutePath)
+        info.args += " -USERINI=" + Utils.quoteString(userIniPath.absolutePath)
 
         return info
     }

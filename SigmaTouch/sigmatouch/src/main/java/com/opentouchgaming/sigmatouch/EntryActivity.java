@@ -36,6 +36,7 @@ import com.opentouchgaming.sigmatouch.engineoptions.EngineOptionsFarCry;
 import com.opentouchgaming.sigmatouch.engineoptions.EngineOptionsQuake4;
 import com.opentouchgaming.sigmatouch.engineoptions.EngineOptionsUT2004;
 import com.opentouchgaming.sigmatouch.engineoptions.EngineOptionsUT99;
+import com.opentouchgaming.sigmatouch.engineoptions.EngineOptionsUnrealGold;
 import com.opentouchgaming.sigmatouch.engineoptions.EngineOptionsUnreal;
 
 import java.util.ArrayList;
@@ -123,6 +124,21 @@ public class EntryActivity extends FragmentActivity
                                0x00B18A0B,
                                0,
                                EngineOptionsUT99.class),
+
+                new GameEngine(GameEngine.Engine.UNREAL_GOLD,
+                               0,
+                               "Unreal Gold",
+                               "unrealgold",
+                               "",
+                               new String[]{"dev"},
+                               new String[][]{{"oboe", "openal-soft", "xmp-lite", "unrealgold"}},
+                               "",
+                               GamepadDefinitions.getDefinition(AppInfo.Apps.SIGMA_TOUCH),
+                               R.drawable.unreal_icon, // TODO: placeholder art, replace with an Unreal Gold icon
+                               0,
+                               0x00C9A227,
+                               0,
+                               EngineOptionsUnrealGold.class),
 
                 new GameEngine(GameEngine.Engine.AVP,
                                0,
@@ -241,6 +257,7 @@ public class EntryActivity extends FragmentActivity
 
         userFiles.add(new UserFilesDialog.UserFileEntryDescription("Unreal", "dev", R.drawable.unreal_icon, "unreal"));
         userFiles.add(new UserFilesDialog.UserFileEntryDescription("Unreal Tournament", "dev", R.drawable.ut99_icon, "ut99"));
+        userFiles.add(new UserFilesDialog.UserFileEntryDescription("Unreal Gold", "dev", R.drawable.unreal_icon, "unrealgold"));
         userFiles.add(new UserFilesDialog.UserFileEntryDescription("Aliens vs Predator", "dev", R.drawable.avp_icon, "avp"));
 
         if (BuildConfig.INCLUDE_QUAKE4)

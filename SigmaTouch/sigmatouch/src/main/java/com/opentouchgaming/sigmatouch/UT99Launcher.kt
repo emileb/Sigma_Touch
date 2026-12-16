@@ -80,15 +80,7 @@ class UT99Launcher : GameLauncherInterface
 
     override fun checkForDownloads(activity: Activity, engine: GameEngine, subGame: SubGame): Boolean
     {
-        // Seed both ini files from assets on first run only, so player changes persist.
-        if (!EngineOptionsUT99.iniFile.exists())
-        {
-            Utils.copyAsset(activity, EngineOptionsUT99.INI_FILENAME, EngineOptionsUT99.iniDir.absolutePath)
-        }
-        if (!EngineOptionsUT99.userIniFile.exists())
-        {
-            Utils.copyAsset(activity, EngineOptionsUT99.USER_INI_FILENAME, EngineOptionsUT99.iniDir.absolutePath)
-        }
+        EngineOptionsUT99().seedIniFiles(activity)
         return false
     }
 }

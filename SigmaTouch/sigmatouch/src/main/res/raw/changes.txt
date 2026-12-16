@@ -1,8 +1,12 @@
 
 // TODO
 * New engine: Unreal Tournament 2004 (in development)
+* New engine: Unreal Gold (Unreal and Return to Na Pali, version 226)
 * Crash details are now written to the end of the log (View last log)
 * Fixed log files having a blank line after every line
+* Unreal Tournament: Large maps such as CityIntro no longer crash
+* Unreal Tournament: Screenshots are no longer upside down
+* Unreal Tournament: A map name in the custom args now starts that map
 
 
 v1.5

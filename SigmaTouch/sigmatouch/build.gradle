@@ -85,6 +85,7 @@ dependencies {
 
     implementation(project(":Unreal"))
     implementation(project(":UT99"))
+    implementation(project(":UnrealGold"))
     implementation(project(":AVP"))
     if (includeQuake4) implementation(project(":Quake4"))
     if (includeQuake4) implementation(project(":Quake4Dev"))

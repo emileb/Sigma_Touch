@@ -30,6 +30,8 @@ public class SigmaFragment extends MainFragment
 
     UT99Launcher ut99Launcher;
 
+    UnrealGoldLauncher unrealGoldLauncher;
+
     AVPLauncher avpLauncher;
 
     Quake4Launcher quake4Launcher;
@@ -53,6 +55,7 @@ public class SigmaFragment extends MainFragment
 
         ue1Launcher = new UE1Launcher();
         ut99Launcher = new UT99Launcher();
+        unrealGoldLauncher = new UnrealGoldLauncher();
         avpLauncher = new AVPLauncher();
         quake4Launcher = new Quake4Launcher();
         farCryLauncher = new FarCryLauncher();
@@ -68,6 +71,9 @@ public class SigmaFragment extends MainFragment
                 break;
             case UNREAL_TOURNAMENT:
                 launcher = ut99Launcher;
+                break;
+            case UNREAL_GOLD:
+                launcher = unrealGoldLauncher;
                 break;
             case AVP:
                 launcher = avpLauncher;
