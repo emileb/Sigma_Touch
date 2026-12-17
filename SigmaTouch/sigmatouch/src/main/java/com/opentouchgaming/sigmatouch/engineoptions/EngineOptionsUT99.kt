@@ -100,8 +100,8 @@ open class EngineOptionsUT99 : EngineOptionsInterface
 
         // Field of view slider. Stored as the real degree value (FOV_MIN..FOV_MAX);
         // the SeekBar works in 0..(FOV_MAX-FOV_MIN) and is offset for display/save.
-        // Leftmost (FOV_MIN) shows "Default" - no override, the game's default FOV.
-        fun fovLabel(deg: Int) = "Field of view: " + if (deg <= FOV_MIN) "Default" else "$deg°"
+        // Leftmost (FOV_MIN) shows "Auto" - the engine widens 90 to the screen shape.
+        fun fovLabel(deg: Int) = "Field of view: " + if (deg <= FOV_MIN) "Auto" else "$deg°"
         val fov = AppSettings.getIntOption(activity, FOV_PREFIX, FOV_DEFAULT).coerceIn(FOV_MIN, FOV_MAX)
         binding.fovSlider.progress = fov - FOV_MIN
         binding.fovValue.text = fovLabel(fov)
