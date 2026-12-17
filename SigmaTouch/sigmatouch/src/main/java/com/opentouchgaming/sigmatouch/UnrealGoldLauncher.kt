@@ -32,7 +32,7 @@ class UnrealGoldLauncher : GameLauncherInterface
 
         // UPak.u (Return to Na Pali) is only in Unreal Gold.
         SubGame.addGame(availableSubGames, runDirectory, secondaryDirectory, SUB_DIR, "", 0, WEAPON_WHEEL_NBR,
-                arrayOf("System/UPak.u", "System/Engine.u"), R.drawable.unreal_icon, "Unreal Gold",
+                arrayOf("System/UPak.u", "System/Engine.u"), R.drawable.unrealgold_icon, "Unreal Gold",
                 "Copy your Unreal Gold folders (System, Maps, Textures, Sounds, Music) to: ",
                 "Put your Unreal Gold folders here.txt")
 

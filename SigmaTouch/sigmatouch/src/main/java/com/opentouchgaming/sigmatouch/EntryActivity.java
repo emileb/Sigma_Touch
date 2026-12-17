@@ -100,7 +100,7 @@ public class EntryActivity extends FragmentActivity
                                "Unreal",
                                "unreal",
                                "",
-                               new String[]{"dev"},
+                               new String[]{"200"},
                                new String[][]{{"oboe", "openal-soft", "xmp-lite", "unreal"}},
                                "",
                                GamepadDefinitions.getDefinition(AppInfo.Apps.SIGMA_TOUCH),
@@ -109,6 +109,21 @@ public class EntryActivity extends FragmentActivity
                                0x00E11C1C,
                                0,
                                EngineOptionsUnreal.class),
+
+                new GameEngine(GameEngine.Engine.UNREAL_GOLD,
+                               0,
+                               "Unreal Gold",
+                               "unrealgold",
+                               "",
+                               new String[]{"226"},
+                               new String[][]{{"oboe", "openal-soft", "xmp-lite", "unrealgold"}},
+                               "",
+                               GamepadDefinitions.getDefinition(AppInfo.Apps.SIGMA_TOUCH),
+                               R.drawable.unrealgold_icon,
+                               0,
+                               0x00C9A227,
+                               0,
+                               EngineOptionsUnrealGold.class),
 
                 new GameEngine(GameEngine.Engine.UNREAL_TOURNAMENT,
                                0,
@@ -119,26 +134,11 @@ public class EntryActivity extends FragmentActivity
                                new String[][]{{"oboe", "openal-soft", "xmp-lite", "ut99"}},
                                "",
                                GamepadDefinitions.getDefinition(AppInfo.Apps.SIGMA_TOUCH),
-                               R.drawable.ut99_icon, // TODO: placeholder art, replace with a UT99 icon
+                               R.drawable.ut99_icon,
                                0,
-                               0x00B18A0B,
+                               0x009AA0A6,
                                0,
                                EngineOptionsUT99.class),
-
-                new GameEngine(GameEngine.Engine.UNREAL_GOLD,
-                               0,
-                               "Unreal Gold",
-                               "unrealgold",
-                               "",
-                               new String[]{"dev"},
-                               new String[][]{{"oboe", "openal-soft", "xmp-lite", "unrealgold"}},
-                               "",
-                               GamepadDefinitions.getDefinition(AppInfo.Apps.SIGMA_TOUCH),
-                               R.drawable.unreal_icon, // TODO: placeholder art, replace with an Unreal Gold icon
-                               0,
-                               0x00C9A227,
-                               0,
-                               EngineOptionsUnrealGold.class),
 
                 new GameEngine(GameEngine.Engine.AVP,
                                0,
@@ -255,9 +255,9 @@ public class EntryActivity extends FragmentActivity
         // engine's own user_files subfolder (EngineOptions*.INI_DIR_NAME).
         List<UserFilesDialog.UserFileEntryDescription> userFiles = new ArrayList<>();
 
-        userFiles.add(new UserFilesDialog.UserFileEntryDescription("Unreal", "dev", R.drawable.unreal_icon, "unreal"));
+        userFiles.add(new UserFilesDialog.UserFileEntryDescription("Unreal", "200", R.drawable.unreal_icon, "unreal"));
+        userFiles.add(new UserFilesDialog.UserFileEntryDescription("Unreal Gold", "226", R.drawable.unrealgold_icon, "unrealgold"));
         userFiles.add(new UserFilesDialog.UserFileEntryDescription("Unreal Tournament", "dev", R.drawable.ut99_icon, "ut99"));
-        userFiles.add(new UserFilesDialog.UserFileEntryDescription("Unreal Gold", "dev", R.drawable.unreal_icon, "unrealgold"));
         userFiles.add(new UserFilesDialog.UserFileEntryDescription("Aliens vs Predator", "dev", R.drawable.avp_icon, "avp"));
 
         if (BuildConfig.INCLUDE_QUAKE4)
