@@ -1,13 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <changelog bulletedList="true">
 
-    <changelogversion versionName="1.5" changeDate="20 November 2026">
+    <changelogversion versionName="2.0" changeDate="17 December 2026">
+        <changelogtext>New engine: Unreal Gold (Unreal and Return to Na Pali, version 226)</changelogtext>
         <changelogtext>Quake 4: New 'dev' version (openQ4 0.14.1)</changelogtext>
         <changelogtext>Quake 4 dev: Plays Quake 4: The Awakening</changelogtext>
+        <changelogtext>Added 'Faster loading from storage folder' option to the launcher settings</changelogtext>
         <changelogtext>Quake 4 dev: Gamepad right stick moves the menu cursor, fire selects</changelogtext>
+        <changelogtext>Crash details are now written to the end of the log (View last log)</changelogtext>
         <changelogtext>Far Cry: The Brightness, Contrast and Gamma options now work</changelogtext>
         <changelogtext>Far Cry: Pressing Apply in the Video options no longer closes the game</changelogtext>
         <changelogtext>Far Cry: The # key on the touch keyboard now works in the console</changelogtext>
+        <changelogtext>Unreal Tournament: Large maps such as CityIntro no longer crash</changelogtext>
+        <changelogtext>Unreal Tournament: Screenshots are no longer upside down</changelogtext>
+        <changelogtext>Unreal Tournament: A map name in the custom args now starts that map</changelogtext>
+        <changelogtext>Improved reliability of games stored in the storage folder</changelogtext>
+        <changelogtext>Fixed log files having a blank line after every line</changelogtext>
         <changelogtext>Updated to NDK 27</changelogtext>
     </changelogversion>
 
