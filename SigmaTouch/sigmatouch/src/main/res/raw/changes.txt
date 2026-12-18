@@ -15,11 +15,15 @@ v2.0
 * Fixed log files having a blank line after every line
 * Updated to NDK 27
 
-RC1
+RC2
 * Unreal Gold: Fixed FOV option
 * Unreal Gold: Shares Unreal's touch layout
 * UT99, Unreal Gold: Auto widescreen FOV
 * Unreal, UT99, Unreal Gold: Fixed toggle crouch
+* UT99, Unreal Gold: Fixed wobbling textures on PowerVR
+* UT99, Unreal Gold: Fixed stray polygon on some devices
+* UT99, Unreal Gold: Fixed distant scenery being cut off
+* UT99: Fixed loading saves in single player mods
 
 
 
