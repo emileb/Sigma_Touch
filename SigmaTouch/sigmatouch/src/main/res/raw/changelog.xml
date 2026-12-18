@@ -14,8 +14,6 @@
         <changelogtext>Unreal Tournament: Large maps such as CityIntro no longer crash</changelogtext>
         <changelogtext>Unreal Tournament: Screenshots are no longer upside down</changelogtext>
         <changelogtext>Unreal Tournament: A map name in the custom args now starts that map</changelogtext>
-        <changelogtext>Unreal, Unreal Tournament: The toggle crouch button now works</changelogtext>
-        <changelogtext>Unreal Tournament: Wider view on widescreen displays (Field of view set to Auto)</changelogtext>
         <changelogtext>Improved reliability of games stored in the storage folder</changelogtext>
         <changelogtext>Fixed log files having a blank line after every line</changelogtext>
         <changelogtext>Updated to NDK 27</changelogtext>
