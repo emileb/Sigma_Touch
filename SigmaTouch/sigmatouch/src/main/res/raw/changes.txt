@@ -24,8 +24,10 @@ RC2
 * UT99, Unreal Gold: Fixed stray polygon on some devices
 * UT99, Unreal Gold: Fixed distant scenery being cut off
 * UT99: Fixed loading saves in single player mods
-* Unreal Gold: Fire skips the Na Pali log screens and cutscenes
+
+RC3
 * Unreal, UT99, Unreal Gold: Added auto aim option
+* Unreal Gold: Fire skips the Na Pali log screens and cutscenes
 
 
 
