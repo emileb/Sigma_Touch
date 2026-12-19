@@ -46,6 +46,10 @@
         </LinearLayout>
 
         <include
+            android:id="@+id/auto_aim_switch"
+            layout="@layout/widget_view_switch" />
+
+        <include
             android:id="@+id/dodge_cooldown_switch"
             layout="@layout/widget_view_switch" />
 

@@ -69,6 +69,10 @@ open class EngineOptionsUT99 : EngineOptionsInterface
     val FOV_MAX = 120
     val FOV_DEFAULT = 90
 
+    // Own auto aim (mobile/auto_aim.cpp): the game's checkbox is ignored with mouse look on.
+    val AUTO_AIM_PREFIX get() = "${PREFIX}_auto_aim"
+    val AUTO_AIM_DEFAULT = false
+
     // Vanilla blocks a new dodge until 0.35s after the previous one lands (and
     // kills the landing velocity). Off by default - unrestricted dodging is far
     // more useful with the touch dodge buttons than with a double-tap.
@@ -116,6 +120,9 @@ open class EngineOptionsUT99 : EngineOptionsInterface
             override fun onStartTrackingTouch(sb: SeekBar) {}
             override fun onStopTrackingTouch(sb: SeekBar) {}
         })
+
+        SwitchWidget(activity, binding.autoAimSwitch.root, "Auto aim", "Shots near an enemy are guided to them (single player)",
+            AUTO_AIM_PREFIX, AUTO_AIM_DEFAULT)
 
         SwitchWidget(activity, binding.dodgeCooldownSwitch.root, "Dodge cooldown", "Original delay between dodges (off: dodge freely)",
             DODGE_COOLDOWN_PREFIX, DODGE_COOLDOWN_DEFAULT)
@@ -177,6 +184,9 @@ open class EngineOptionsUT99 : EngineOptionsInterface
         info.args += " -FOV=$fov "
 
         info.gamepadConfig = GamepadConfigWidget.fetchValue(AppInfo.getContext(), GAMEPAD_CONFIG_KEY)
+
+        // Auto aim - parsed in mobile/auto_aim.cpp.
+        info.args += " -AutoAim=" + SwitchWidget.fetchValue(AppInfo.getContext(), AUTO_AIM_PREFIX, AUTO_AIM_DEFAULT)
 
         // Dodge rate limit - parsed in mobile/game_interface.cpp.
         info.args += " -DodgeCooldown=" + SwitchWidget.fetchValue(AppInfo.getContext(), DODGE_COOLDOWN_PREFIX, DODGE_COOLDOWN_DEFAULT)
