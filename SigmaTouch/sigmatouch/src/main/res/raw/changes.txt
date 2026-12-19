@@ -28,6 +28,9 @@ RC2
 RC3
 * Unreal, UT99, Unreal Gold: Added auto aim option
 * Unreal Gold: Fire skips the Na Pali log screens and cutscenes
+* Unreal Gold: Fixed crash starting a botmatch or Na Pali level
+* Unreal Gold: Fixed empty botmatch map list
+* Unreal Gold: Fixed translations missing in the first level
 
 
 
